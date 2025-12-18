@@ -1,2 +1,3 @@
-This project is intended to help create an environment that recreates a potential bug or demonstrates a question about Morphia.  It is 
-intended to be cloned, shared, and discarded once the issue or question is resolved.
+* Test to prove that Morphia find works with nested objects but fails when the nested object is altered e.g. encrypted by lifecycle methods.
+* `Filters.eq("subEntity", entity.getSubEntity())`
+* Enabling "encryption" in MyEntityListener will fail the test.

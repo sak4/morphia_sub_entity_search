@@ -22,6 +22,19 @@ public class ReproducerTest {
 
     @Test
     public void reproduce() {
+        final SubEntity subEntity = new SubEntity().setName("Sub Entity").setDescription("A sub entity description");
+        final MyEntity entity = new MyEntity()
+                .setName("Parent Entity")
+                .setSubEntity(subEntity);
+
+        datastore.save(entity);
+
+        final MyEntity fetched = datastore.find(MyEntity.class)
+                .filter(dev.morphia.query.filters.Filters.eq("subEntity", entity.getSubEntity()))
+                .first();
+
+        assert fetched != null;
+        assert fetched.equals(entity);
     }
 
     @NotNull
@@ -46,5 +59,8 @@ public class ReproducerTest {
                                                   .build());
 
         datastore = Morphia.createDatastore(mongoClient, databaseName());
+
+        System.out.println("MongoDB mapped port: " + mongoDBContainer.getMappedPort(27017));
+        System.out.println("Connection string: " + connectionString);
     }
 }
